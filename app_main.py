@@ -1,7 +1,10 @@
 import sys
+from pathlib import Path
 
 import pygame
 from random import randint
+
+BASE_DIR = Path(__file__).resolve().parent
 
 pygame.init()
 
@@ -11,7 +14,7 @@ TILE = 32
 
 COUNT_DEAD = COUNT_HIT = COUNT_SHOT = COUNT_TAKE_BONUS = COUNT_BRAKE_BLOCK = 0
 
-with open('statistic.txt') as f:
+with open(BASE_DIR / 'statistic.txt') as f:
     f = f.read().split()
     COUNT_DEAD += int(f[0])
     COUNT_HIT += int(f[1])
@@ -24,11 +27,11 @@ clock = pygame.time.Clock()
 
 fontUI = pygame.font.Font(None, 30)
 
-imgBrick = pygame.image.load('images\\sandbagBrown.png')
+imgBrick = pygame.image.load(BASE_DIR / 'images/sandbagBrown.png')
 imgTanksRed = [
-    pygame.transform.scale(pygame.image.load('images\\red_tank_1_lvl.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images\\red_tank_2_lvl.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images\\red_tank_3_lvl.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/red_tank_1_lvl.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/red_tank_2_lvl.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/red_tank_3_lvl.png'), (32, 32)),
 ]
 imgTanksRed = [
     pygame.transform.rotate(imgTanksRed[0], 180),
@@ -37,9 +40,9 @@ imgTanksRed = [
 
 ]
 imgTanksBlue = [
-    pygame.transform.scale(pygame.image.load('images\\blue_tank_1_lvl.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images\\blue_tank_2_lvl.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images\\blue_tank_3_lvl.png'), (32, 32))
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/blue_tank_1_lvl.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/blue_tank_2_lvl.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/blue_tank_3_lvl.png'), (32, 32))
 ]
 
 imgTanksBlue = [
@@ -49,21 +52,21 @@ imgTanksBlue = [
 
 ]
 imgBangs = [
-    pygame.transform.scale(pygame.image.load('images/explosion1.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images/explosion2.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images/explosion3.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images/explosion4.png'), (32, 32)),
-    pygame.transform.scale(pygame.image.load('images/explosion5.png'), (32, 32))
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/explosion1.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/explosion2.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/explosion3.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/explosion4.png'), (32, 32)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/explosion5.png'), (32, 32))
 ]
 imgBulletRed = [
-    pygame.transform.scale(pygame.image.load('images/bulletRed1_outline.png'), (7, 12)),
-    pygame.transform.scale(pygame.image.load('images/bulletRed2_outline.png'), (7, 15)),
-    pygame.transform.scale(pygame.image.load('images/bulletRed3_outline.png'), (11.5, 15))
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/bulletRed1_outline.png'), (7, 12)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/bulletRed2_outline.png'), (7, 15)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/bulletRed3_outline.png'), (11.5, 15))
 ]
 imgBulletBlue = [
-    pygame.transform.scale(pygame.image.load('images/bulletBlue1_outline.png'), (7, 12)),
-    pygame.transform.scale(pygame.image.load('images/bulletBlue2_outline.png'), (7, 15)),
-    pygame.transform.scale(pygame.image.load('images/bulletBlue3_outline.png'), (11.5, 15))
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/bulletBlue1_outline.png'), (7, 12)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/bulletBlue2_outline.png'), (7, 15)),
+    pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/bulletBlue3_outline.png'), (11.5, 15))
 ]
 
 DIRECTS = [[0, -1], [1, 0], [0, 1], [-1, 0]]
@@ -83,7 +86,7 @@ def start_screen():
                   ""
                   "               BIM-BAM TANKS"]
 
-    fon = pygame.image.load('images/start_background.png')
+    fon = pygame.image.load(BASE_DIR / 'images/start_background.png')
     screen.blit(fon, (0, 0))
     font = pygame.font.Font(None, 70)
     text_coord = 50
@@ -98,7 +101,7 @@ def start_screen():
     start_button = pygame.Rect(300, 300, 200, 50)  # прямоугольник для кнопки начать
     statistics_button = pygame.Rect(300, 380, 200, 50)  # прямоугольник для кнопки начать
     exit_button = pygame.Rect(300, 460, 200, 50)  # прямоугольник для кнопки выйти
-    start_sound = pygame.mixer.Sound('sounds/start_sc_music.mp3')
+    start_sound = pygame.mixer.Sound(BASE_DIR / 'sounds/start_sc_music.mp3')
     start_sound.play()
     while True:
         for event in pygame.event.get():
@@ -152,7 +155,7 @@ def start_screen():
 
 def statistics_screen():
     global COUNT_DEAD, COUNT_HIT, COUNT_SHOT, COUNT_TAKE_BONUS, COUNT_BRAKE_BLOCK
-    with open('statistic.txt') as f:
+    with open(BASE_DIR / 'statistic.txt') as f:
         f = f.read().split()
         COUNT_DEAD += int(f[0])
         COUNT_HIT += int(f[1])
@@ -205,7 +208,7 @@ def statistics_screen():
 
 
 def dead_screen(player_name):
-    with open('statistic.txt', 'w') as f:
+    with open(BASE_DIR / 'statistic.txt', 'w') as f:
         f.write(f'{COUNT_DEAD} {COUNT_HIT} {COUNT_SHOT} {COUNT_TAKE_BONUS} {COUNT_BRAKE_BLOCK}')
     intro_text = [""
                   ""
@@ -215,7 +218,7 @@ def dead_screen(player_name):
                   ""
                   "               GAME OVER"]
 
-    fon = pygame.image.load('images/finish_background.png')
+    fon = pygame.image.load(BASE_DIR / 'images/finish_background.png')
     screen.blit(fon, (0, 0))
     font = pygame.font.Font(None, 70)
     text_coord = 50
@@ -326,7 +329,7 @@ class Tank:
             self.image = pygame.transform.rotate(imgTanksBlue[self.rank], -self.direct * 90)
         self.rect = self.image.get_rect(center=self.rect.center)
 
-        self.sound = pygame.mixer.Sound('sounds/mixkit-instant-win-2021.wav')
+        self.sound = pygame.mixer.Sound(BASE_DIR / 'sounds/mixkit-instant-win-2021.wav')
 
     def update(self):
         global COUNT_SHOT
@@ -403,7 +406,7 @@ class Bullet:
         self.image = image
         self.direct = direct
         self.image = pygame.transform.rotate(self.image, -self.direct * 90)
-        self.sound = pygame.mixer.Sound('sounds/tankovyiy-vyistrel.mp3')
+        self.sound = pygame.mixer.Sound(BASE_DIR / 'sounds/tankovyiy-vyistrel.mp3')
         self.sound_played = False
 
     def update(self):
@@ -433,7 +436,7 @@ class Bang:
         self.type = 'bang'
         self.px, self.py = px, py
         self.frame = 0
-        self.sound = pygame.mixer.Sound('sounds/oglushitelnyiy-blizkiy-vzryiv.mp3')
+        self.sound = pygame.mixer.Sound(BASE_DIR / 'sounds/oglushitelnyiy-blizkiy-vzryiv.mp3')
 
     def update(self):
         self.sound.play()
@@ -476,16 +479,16 @@ class Bonus:
     global COUNT_TAKE_BONUS
 
     imgBonusesRang = [
-        pygame.transform.scale(pygame.image.load('images/crateWood.png'), (32, 32)),
-        pygame.transform.scale(pygame.image.load('images/crateWood_side.png'), (32, 32)),
-        pygame.transform.scale(pygame.image.load('images/crateWood_2.png'), (32, 32)),
-        pygame.transform.scale(pygame.image.load('images/crateWood_side_2.png'), (32, 32))
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateWood.png'), (32, 32)),
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateWood_side.png'), (32, 32)),
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateWood_2.png'), (32, 32)),
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateWood_side_2.png'), (32, 32))
     ]
     imgBonusesHP = [
-        pygame.transform.scale(pygame.image.load('images/crateMetal.png'), (32, 32)),
-        pygame.transform.scale(pygame.image.load('images/crateMetal_side.png'), (32, 32)),
-        pygame.transform.scale(pygame.image.load('images/crateMetal_2.png'), (32, 32)),
-        pygame.transform.scale(pygame.image.load('images/crateMetal_side_2.png'), (32, 32))
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateMetal.png'), (32, 32)),
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateMetal_side.png'), (32, 32)),
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateMetal_2.png'), (32, 32)),
+        pygame.transform.scale(pygame.image.load(BASE_DIR / 'images/crateMetal_side_2.png'), (32, 32))
     ]
 
     def __init__(self, px, py, bonusNum):
@@ -503,7 +506,7 @@ class Bonus:
         self.bonusNum = bonusNum
         self.frame = 0
 
-        self.bonus_sound = pygame.mixer.Sound('sounds/bonus_snd.wav')
+        self.bonus_sound = pygame.mixer.Sound(BASE_DIR / 'sounds/bonus_snd.wav')
 
     def update(self):
         global COUNT_TAKE_BONUS
@@ -561,7 +564,7 @@ bonusTimer = 180
 start_screen()
 play = True
 while play:
-    with open('statistic.txt', 'w') as f:
+    with open(BASE_DIR / 'statistic.txt', 'w') as f:
         f.write(f'{COUNT_DEAD} {COUNT_HIT} {COUNT_SHOT} {COUNT_TAKE_BONUS} {COUNT_BRAKE_BLOCK}')
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -581,7 +584,7 @@ while play:
         obj.update()
     ui.update()
 
-    fon_game = pygame.image.load('images/background.png')
+    fon_game = pygame.image.load(BASE_DIR / 'images/background.png')
     screen.blit(fon_game, (0, 0))
     for bullet in bullets:
         bullet.draw()
